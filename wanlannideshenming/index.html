@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玩烂你的神明总攻_多线互动剧情解析_角色选择与结局攻略</title>
+<meta name="description" content="玩烂你的神明总攻的完整玩法指南：神明总攻世界设定、角色阵营解析、多线剧情选择、结局解锁顺序与高难度攻略。">
+<meta name="keywords" content="玩烂你的神明总攻,神明总攻攻略,神明总攻结局,神明总攻角色,玩烂你的神明总攻解析">
+<link rel="canonical" href="https://www.shenmingzonggong.example/">
+<meta property="og:title" content="玩烂你的神明总攻_多线互动剧情解析_角色选择与结局攻略">
+<meta property="og:description" content="神明总攻世界设定、角色阵营解析、多线剧情选择与结局解锁顺序。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#141826;
+  --ink-2:#2b3350;
+  --muted:#5c6480;
+  --line:#dfe3f0;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --brand:#5b3cff;
+  --brand-2:#8a6bff;
+  --accent:#ff5f7e;
+  --gold:#f2b544;
+  --ok:#0f9d76;
+  --shadow:0 10px 30px rgba(27,32,64,.10);
+  --radius:16px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(22px,2.4vw,32px);letter-spacing:.5px}
+h3{font-size:clamp(17px,1.5vw,20px)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+/* ---------- 顶部通知条 ---------- */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.82rem;text-align:center;padding:.45rem 1rem;letter-spacing:.4px;
+}
+.topbar b{color:#ffe9a8}
+
+/* ---------- 导航 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:clamp(15px,1.5vw,19px);
+  color:var(--ink);letter-spacing:.5px;white-space:nowrap;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"神";display:grid;place-items:center;
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;font-size:16px;flex:0 0 auto;
+}
+.nav-links{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:999px;
+  color:var(--ink-2);font-size:.92rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#eeebff;color:var(--brand);text-decoration:none}
+.nav-links a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink);
+}
+.nav-toggle:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 82% -10%,rgba(138,107,255,.35),transparent 60%),
+    radial-gradient(760px 420px at 5% 110%,rgba(255,95,126,.22),transparent 62%),
+    linear-gradient(160deg,#171d36 0%,#1e2547 55%,#232a55 100%);
+  color:#fff;padding:clamp(3rem,7vw,5.6rem) 0 clamp(3rem,6vw,4.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:.3rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:.5px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(28px,4.4vw,52px);letter-spacing:1px;margin-bottom:.5rem;
+  background:linear-gradient(100deg,#fff 20%,#cfc0ff 60%,#ffc3cf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{color:#c9cfe6;font-size:clamp(15px,1.35vw,18px);max-width:36em}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem}
+.hero-stats div{min-width:92px}
+.hero-stats b{display:block;font-size:clamp(20px,2vw,26px);color:#ffd88a}
+.hero-stats span{font-size:.82rem;color:#aab2cf}
+.hero-figure{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:.8rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  transform:rotate(.6deg);
+}
+.hero-figure img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(91,60,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(91,60,255,.5);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+/* ---------- 通用 section ---------- */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.section-head{max-width:44em;margin-bottom:1.8rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand);background:#ece8ff;padding:.25rem .7rem;border-radius:6px;margin-bottom:.7rem;
+}
+.lead{color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);border-color:#c9bdf7;box-shadow:0 18px 40px rgba(27,32,64,.16)}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:.6rem}
+.tagline{font-size:.78rem;color:var(--brand);font-weight:600;letter-spacing:1px}
+
+/* ---------- 世界/阵营 ---------- */
+.faction{
+  background:linear-gradient(180deg,#fff,#fbfaff);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;transition:transform .22s,box-shadow .22s;
+}
+.faction:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(27,32,64,.16)}
+.faction img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.faction-body{padding:1.1rem 1.2rem 1.3rem}
+.faction-body p{font-size:.92rem;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 .2rem}
+.chip{
+  background:#eeebff;color:#4a34c9;font-size:.76rem;padding:.16rem .6rem;border-radius:999px;font-weight:600;
+}
+
+/* ---------- 筛选区 ---------- */
+.filters{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin-bottom:1.4rem;
+}
+.filters label{font-size:.86rem;color:var(--muted);margin-right:.2rem}
+.search-input{
+  flex:1 1 220px;min-width:180px;border:1px solid var(--line);border-radius:999px;
+  padding:.55rem 1rem;font-size:.92rem;color:var(--ink);background:#fbfbfe;transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(91,60,255,.14);outline:none}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .95rem;
+  font-size:.86rem;cursor:pointer;color:var(--ink-2);font-weight:600;transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand)}
+.filter-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-hint{font-size:.84rem;color:var(--muted);width:100%}
+.empty{
+  display:none;text-align:center;color:var(--muted);padding:2rem;border:1px dashed var(--line);
+  border-radius:14px;background:#fff;
+}
+.empty.show{display:block}
+
+/* ---------- 路线条目 ---------- */
+.route-list{display:grid;gap:1rem}
+.route{
+  display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.route:hover{border-color:#c9bdf7;box-shadow:0 14px 30px rgba(27,32,64,.1);transform:translateY(-2px)}
+.route .idx{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(135deg,#ede9ff,#f6e6ff);color:#5b3cff;font-size:.95rem;
+}
+.route h3{margin:0 0 .2rem;font-size:1.02rem}
+.route .meta{font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
+.route p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.route-actions{display:flex;flex-direction:column;gap:.45rem;align-items:stretch}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.36rem .8rem;
+  font-size:.82rem;cursor:pointer;color:var(--ink-2);white-space:nowrap;font-weight:600;transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.active{background:#fff0f3;border-color:var(--accent);color:#d92f56}
+.icon-btn.active.like{background:#e9fff6;border-color:var(--ok);color:#0b7d5e}
+
+/* ---------- 攻略 timeline ---------- */
+.timeline{border-left:2px solid #ded7ff;padding-left:1.4rem;margin-left:.5rem}
+.timeline-item{position:relative;padding-bottom:1.6rem}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.72rem;top:.5rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px #ece8ff;
+}
+.timeline-item h3{margin-bottom:.25rem}
+.timeline-item p{color:var(--muted);font-size:.94rem;margin:0}
+
+/* ---------- 评论/FAQ ---------- */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:.98rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .25s;flex:0 0 auto}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+
+/* ---------- 数据/口碑 ---------- */
+.stat-band{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:linear-gradient(135deg,#1b2142,#2a3160);color:#fff;border-radius:22px;padding:2rem 1.6rem;
+}
+.stat-band b{display:block;font-size:clamp(22px,2.6vw,34px);color:#ffd88a;line-height:1.2}
+.stat-band span{font-size:.85rem;color:#aeb6d4}
+
+/* ---------- 侧栏/CTA ---------- */
+.cta{
+  background:linear-gradient(135deg,#5b3cff,#8a6bff 55%,#ff5f7e);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);text-align:center;
+  box-shadow:0 24px 54px rgba(91,60,255,.34);
+}
+.cta h2{color:#fff}
+.cta p{color:#e8e3ff;max-width:40em;margin-inline:auto}
+.cta .btn-ghost{border-color:rgba(255,255,255,.6)}
+
+/* ---------- 页脚 ---------- */
+footer{background:#101426;color:#9aa2c0;padding:3rem 0 1.6rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:.96rem;letter-spacing:1px;margin-bottom:.8rem}
+footer a{color:#b7bee0}
+footer a:hover{color:#fff}
+footer li{margin-bottom:.45rem;font-size:.88rem}
+.foot-bottom{border-top:1px solid #232a47;margin-top:2rem;padding-top:1.1rem;font-size:.8rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* ---------- 悬浮工具 ---------- */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 26px rgba(27,32,64,.2);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#141826;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.34);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 弹窗 ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(15,19,38,.55);display:none;place-items:center;z-index:100;padding:1.2rem;
+  backdrop-filter:blur(4px);
+}
+.modal.show{display:grid}
+.modal-box{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 30px 70px rgba(0,0,0,.34);animation:pop .22s ease-out;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-box h3{margin-bottom:.5rem}
+.modal-box p{color:var(--muted);font-size:.93rem}
+.modal-close{
+  float:right;border:0;background:#f0f1f9;border-radius:50%;width:32px;height:32px;
+  cursor:pointer;color:var(--ink);font-size:1rem;
+}
+.modal-close:hover{background:#e2e4f4}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{transform:none;max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stat-band{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{flex-wrap:wrap}
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;width:100%;flex-direction:column;margin:.6rem 0 0;gap:.15rem;
+    border-top:1px solid var(--line);padding-top:.5rem;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .9rem;border-radius:10px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr;gap:.7rem}
+  .route .idx{width:38px;height:38px}
+  .route-actions{flex-direction:row;flex-wrap:wrap}
+  .hero-stats{gap:1.1rem}
+  .stat-band{padding:1.4rem 1.1rem}
+}
+@media (max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+  .stat-band{grid-template-columns:1fr 1fr}
+  .logo::before{width:28px;height:28px;font-size:14px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"玩烂你的神明总攻",
+  "url":"https://www.shenmingzonggong.example/",
+  "description":"玩烂你的神明总攻多线互动剧情解析：角色阵营、路线选择、结局解锁与高难度攻略。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"玩烂你的神明总攻",
+    "logo":"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=120&h=120&fit=crop"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.shenmingzonggong.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">神明总攻 <b>2026 冬季版本</b> 已上线：新增两条隐藏路线与全结局回放功能</div>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="主导航">
+    <a class="logo" href="#top">玩烂你的神明总攻</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#world">世界设定</a></li>
+      <li><a href="#factions">阵营角色</a></li>
+      <li><a href="#routes">路线筛选</a></li>
+      <li><a href="#guide">进阶攻略</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">加入我们</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">互动剧情 · 多线结局 · 神明总攻</span>
+        <h1 id="heroTitle">玩烂你的神明总攻</h1>
+        <p class="sub">一次把世界秩序写进选项里的冒险。在《玩烂你的神明总攻》中，你以“总攻”身份踏入众神议庭，用对话、结盟与背弃推动六条主线，解锁二十七种结局。本页整理世界设定、阵营属性、路线优先级与高难度通关方案，帮助新老玩家把每一次选择都握在自己手里。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#routes">查看路线筛选</a>
+          <a class="btn btn-ghost" href="#guide">阅读进阶攻略</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>6</b><span>可玩主线</span></div>
+          <div><b>27</b><span>结局分支</span></div>
+          <div><b>14</b><span>可结盟神明</span></div>
+          <div><b>96%</b><span>玩家推荐度</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=900&q=80&auto=format&fit=crop" alt="玩烂你的神明总攻夜幕下的神殿穹顶与星轨" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 世界设定 -->
+  <section id="world" aria-labelledby="worldTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">WORLD</span>
+        <h2 id="worldTitle">玩烂你的神明总攻的世界设定</h2>
+        <p class="lead">《玩烂你的神明总攻》把舞台放在一座悬于云海之上的“议庭城”。城中十四个神格各据一席，玩家扮演居于权力中枢的总攻，必须在有限的对话回合里决定谁被抬举、谁被流放、谁被彻底改写。神明总攻不是简单的强弱排序，而是一套“影响力—信任—契约”的三维数值系统，任何一条主线都围绕它运转。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tagline">秩序 / ORDER</span>
+          <h3>议庭议会</h3>
+          <p>议庭城最高决策机构，由三位常驻神明轮值。议会投票结果会直接改变后续可进入的路线数量，是神明总攻玩法中最先需要理解的结构。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">影面 / SHADOW</span>
+          <h3>影面裂隙</h3>
+          <p>连接不同年代的裂缝，玩家可在其中回看已作出的关键选择。影面裂隙是隐藏结局的入口，也是刷高难度结局时重置局部状态的工具。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">契约 / PACT</span>
+          <h3>神格契约</h3>
+          <p>与神明缔结的双向承诺。契约一旦成立，会持续消耗信任值并解锁专属对话。管理契约数量，是玩烂你的神明总攻中后期最核心的取舍。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 阵营角色 -->
+  <section id="factions" aria-labelledby="factionTitle" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FACTIONS</span>
+        <h2 id="factionTitle">神明总攻的阵营与代表人物</h2>
+        <p class="lead">十四位神明按倾向划分为四个阵营，阵营之间的好感度互相牵制。新手建议先固定一个主阵营，把资源集中在三到四位契约对象上，再通过影面裂隙做二次验证。</p>
+      </div>
+      <div class="grid-2">
+        <article class="faction">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&q=80&auto=format&fit=crop" alt="玩烂你的神明总攻曜日阵营的黎明神殿外观" loading="lazy">
+          <div class="faction-body">
+            <h3>曜日阵营 · 秩序的维护者</h3>
+            <div class="chips"><span class="chip">高信任</span><span class="chip">低突变</span><span class="chip">议会票权</span></div>
+            <p>代表神格：司晨、衡律、白曜。曜日阵营擅长把局面稳住，适合喜欢完整叙事与稳定收益的玩家。缺点是剧情走向相对线性，对喜欢压迫感玩法的神明总攻玩家来说稍显温和。</p>
+          </div>
+        </article>
+        <article class="faction">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80&auto=format&fit=crop" alt="玩烂你的神明总攻影渊阵营的暗色祭坛与烛光" loading="lazy">
+          <div class="faction-body">
+            <h3>影渊阵营 · 规则的改写者</h3>
+            <div class="chips"><span class="chip">高收益</span><span class="chip">高反噬</span><span class="chip">隐藏路线</span></div>
+            <p>代表神格：夜昙、蚀言、无灯。影渊阵营掌握议庭投票之外的暗线，几乎所有高风险结局都要经过他们。走影渊路线时，信任值会频繁波动，需要预留两次回退机会。</p>
+          </div>
+        </article>
+        <article class="faction">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80&auto=format&fit=crop" alt="玩烂你的神明总攻岁寒阵营的雪原圣域远景" loading="lazy">
+          <div class="faction-body">
+            <h3>岁寒阵营 · 记忆的保管者</h3>
+            <div class="chips"><span class="chip">回溯能力</span><span class="chip">情绪链</span><span class="chip">长线伏笔</span></div>
+            <p>代表神格：霜羽、长冬、拾遗。岁寒阵营擅长在第一章就埋下后半程需要的伏笔，非常适配多周目玩法。想要一次性补齐结局图鉴的玩家，通常会把岁寒放在第一批尝试。</p>
+          </div>
+        </article>
+        <article class="faction">
+          <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=800&q=80&auto=format&fit=crop" alt="玩烂你的神明总攻星尘阵营的观星台与光幕" loading="lazy">
+          <div class="faction-body">
+            <h3>星尘阵营 · 选择的分岔者</h3>
+            <div class="chips"><span class="chip">分支最多</span><span class="chip">高自由度</span><span class="chip">中立保底</span></div>
+            <p>代表神格：观星、织夜、浮尘。星尘阵营不站队，反而给了玩家最大的操作空间。玩烂你的神明总攻的“无王冠结局”只能通过星尘阵营绕开议会投票达成，是本作最有意思的设计之一。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 路线筛选 -->
+  <section id="routes" aria-labelledby="routeTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">ROUTES</span>
+        <h2 id="routeTitle">路线与结局筛选</h2>
+        <p class="lead">以下收录六条主线与两条隐藏路线的推荐顺序、难度评价与解锁要点。你可以用关键词搜索，也可以点标签筛选。每条路线都支持点赞与收藏，收藏状态会保留在当前浏览器中。</p>
+      </div>
+
+      <div class="filters" role="search">
+        <label for="searchBox">搜索路线</label>
+        <input class="search-input" id="searchBox" type="search" placeholder="输入路线名、神明、结局关键词…" autocomplete="off">
+        <button class="filter-btn" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-tag="曜日" aria-pressed="false">曜日</button>
+        <button class="filter-btn" data-tag="影渊" aria-pressed="false">影渊</button>
+        <button class="filter-btn" data-tag="岁寒" aria-pressed="false">岁寒</button>
+        <button class="filter-btn" data-tag="星尘" aria-pressed="false">星尘</button>
+        <button class="filter-btn" data-tag="隐藏" aria-pressed="false">隐藏</button>
+        <p class="result-hint" id="resultHint">共 8 条路线</p>
+      </div>
+
+      <div class="route-list" id="routeList">
+
+        <article class="route" data-tags="曜日" data-name="司晨曙光线 议会 常规 稳定">
+          <div class="idx">01</div>
+          <div>
+            <h3>司晨曙光线 · 议会稳妥方案</h3>
+            <div class="meta">曜日阵营 · 难度 ★★☆☆☆ · 预计时长 6 小时</div>
+            <p>推荐给第一次接触玩烂你的神明总攻的玩家。全程尽量维持议会三分之二票权，关键选择集中在第三章的两次表决。达成“晨光重铸”结局后，会永久解锁后续所有影渊路线的对话提示。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="0">♡ 点赞 <span>128</span></button>
+            <button class="icon-btn fav" data-fav="0">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="曜日" data-name="衡律审判线 法庭 对质 证据">
+          <div class="idx">02</div>
+          <div>
+            <h3>衡律审判线 · 法庭对质</h3>
+            <div class="meta">曜日阵营 · 难度 ★★★☆☆ · 预计时长 7 小时</div>
+            <p>以证据链为核心玩法，需要在前两章收集至少四份证词。证词缺失会导致第五章庭审失败并自动落入“静默结局”。这条线能把神明总攻的对话系统完整展示一遍，适合喜欢推理式推进的玩家。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="1">♡ 点赞 <span>96</span></button>
+            <button class="icon-btn fav" data-fav="1">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="影渊" data-name="夜昙蚀言 暗线 高收益 反噬">
+          <div class="idx">03</div>
+          <div>
+            <h3>夜昙蚀言线 · 暗线改写</h3>
+            <div class="meta">影渊阵营 · 难度 ★★★★☆ · 预计时长 8 小时</div>
+            <p>本作口碑最高的一条路线。需要先与夜昙建立契约，再在第二章主动放弃一次曜日阵营的好感。信任值会在第四章下探到警戒线，但只要在裂隙中完成一次回溯即可稳住。结局“以影换名”会给出完整的世界观补完。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="2">♡ 点赞 <span>203</span></button>
+            <button class="icon-btn fav" data-fav="2">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="岁寒" data-name="霜羽长冬 记忆 回溯 伏笔">
+          <div class="idx">04</div>
+          <div>
+            <h3>霜羽长冬线 · 记忆保管者</h3>
+            <div class="meta">岁寒阵营 · 难度 ★★★☆☆ · 预计时长 7.5 小时</div>
+            <p>第一章的选择会在第五章才体现出价值，是多周目玩家最爱的路线。推荐在完成司晨曙光线之后再来体验，这样可以理解霜羽每一句台词里的双关。玩烂你的神明总攻的两处最强反转就在这条线里。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="3">♡ 点赞 <span>167</span></button>
+            <button class="icon-btn fav" data-fav="3">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="星尘" data-name="观星织夜 自由 分支 无王冠">
+          <div class="idx">05</div>
+          <div>
+            <h3>观星织夜线 · 无王冠结局</h3>
+            <div class="meta">星尘阵营 · 难度 ★★★★☆ · 预计时长 9 小时</div>
+            <p>绕开议会投票的唯一路径，需要全程保持对三方阵营的等距好感。任何一段关系拉得过满都会触发强制站队，从而锁死无王冠结局。这条路线是神明总攻玩法的自由度上限，适合已经熟悉数值系统的老玩家挑战。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="4">♡ 点赞 <span>181</span></button>
+            <button class="icon-btn fav" data-fav="4">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="星尘" data-name="浮尘 中立 保底 过渡">
+          <div class="idx">06</div>
+          <div>
+            <h3>浮尘过渡线 · 中立保底</h3>
+            <div class="meta">星尘阵营 · 难度 ★★☆☆☆ · 预计时长 5 小时</div>
+            <p>最短的一条主线，适合用来熟悉操作与名词。浮尘线的所有选项都不产生永久反噬，即使失败也能安全回到主线。把它当作神明总攻的入门教程来打，效率最高。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="5">♡ 点赞 <span>74</span></button>
+            <button class="icon-btn fav" data-fav="5">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="隐藏 影渊 岁寒" data-name="十字裂隙 隐藏 双契约 跨界">
+          <div class="idx">07</div>
+          <div>
+            <h3>十字裂隙 · 隐藏路线其一</h3>
+            <div class="meta">双阵营 · 难度 ★★★★★ · 预计时长 11 小时</div>
+            <p>2026 冬季版本新增。需要同时与夜昙和霜羽缔结契约，并在第六章前完成三次回溯。两条契约的信任消耗会互相叠加，容错极低。完成后的结局“双面神谕”被视为本作通关标记。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="6">♡ 点赞 <span>88</span></button>
+            <button class="icon-btn fav" data-fav="6">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="route" data-tags="隐藏 曜日 星尘" data-name="无灯归途 隐藏 归乡 开放">
+          <div class="idx">08</div>
+          <div>
+            <h3>无灯归途 · 隐藏路线其二</h3>
+            <div class="meta">双阵营 · 难度 ★★★★★ · 预计时长 12 小时</div>
+            <p>2026 冬季版本新增。要求在前置周目中至少解锁一次无王冠结局，才能在新周目进入。整条路线的叙事重心从权力转向归还，节奏偏慢，但结尾的开放处理让不少玩家反复重玩。</p>
+          </div>
+          <div class="route-actions">
+            <button class="icon-btn like" data-like="7">♡ 点赞 <span>63</span></button>
+            <button class="icon-btn fav" data-fav="7">☆ 收藏</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty" id="emptyState">没有匹配的路线，试试更短的关键词，或点击“全部”重新查看。</div>
+    </div>
+  </section>
+
+  <!-- 进阶攻略 -->
+  <section id="guide" aria-labelledby="guideTitle" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">GUIDE</span>
+        <h2 id="guideTitle">进阶攻略：把神明总攻的局面算清楚</h2>
+        <p class="lead">攻略部分按游玩阶段拆分，重点是数值承接关系。很多玩家在第四章卡住，原因往往不在第四章，而在第二章的一次“顺手”选择。</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>第一阶段 · 建立基本盘</h3>
+            <p>前两章只需做三件事：确定主阵营、完成两位神明的初次契约、至少保留一次回溯机会。此时不要贪图影渊阵营的高收益选项，低信任开局会让后期几乎所有选择都被迫走向单一结局。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>第二阶段 · 证据与信任的平衡</h3>
+            <p>第三章开始出现证人证词。建议把证据分两批使用：一批用于庭审线，一批留给影渊暗线的验证。玩烂你的神明总攻的判定逻辑是“证据完整度优先于好感度”，因此先把证据链补齐，再去处理好感波动。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>第三阶段 · 契约数量的临界点</h3>
+            <p>中后期同时存在的契约不宜超过四份，否则每回合的信任消耗会超出可恢复范围。三条以上契约并行时，建议至少让其中一份处于“休眠”状态，避免投票环节被强制表态。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>第四阶段 · 收束结局分支</h3>
+            <p>第四章之后不要再新开存读档以外的实验。把已有的两条高权重关系收紧，通过影面裂隙回看关键节点，确认是否满足目标结局的三项前置条件：阵营好感、契约状态、见证次数。</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="stat-band" style="margin-bottom:1.2rem">
+            <div><b>0.5h</b><span>平均单周目时长</span></div>
+            <div><b>4</b><span>契约上限建议</span></div>
+            <div><b>3</b><span>关键前置条件</span></div>
+            <div><b>2</b><span>推荐回退次数</span></div>
+          </div>
+          <article class="card" style="margin-bottom:1.2rem">
+            <h3>高难度通关的三个要点</h3>
+            <p style="color:var(--ink-2)">① 让影渊与岁寒的信任值始终保持在警戒线之上，二者互为保险。② 议会投票不要全票通过，留一票反对可以触发隐藏对话。③ 每次回溯只回退一个节点，连续两段回退会让部分神明进入“沉默”状态，后续不会再主动发起契约。</p>
+          </article>
+          <article class="card">
+            <h3>容易被忽略的对话选择</h3>
+            <p style="color:var(--ink-2)">第二章夜昙的两次追问，看起来只影响一句台词，实际上决定了第四章是否出现“反问”选项。岁寒阵营的第一次集体对话里，选择沉默的收益在五章后才显现。这类延迟结算的选项，正是神明总攻设计上最值得细看的地方。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 玩家口碑 -->
+  <section aria-labelledby="voiceTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">VOICES</span>
+        <h2 id="voiceTitle">玩家口碑与近期动态</h2>
+        <p class="lead">来自社区的真实反馈整理，以及 2026 年冬季版本前后的一些观察记录。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tagline">玩家 · 阿柏</span>
+          <h3>“多条线的伏笔回收很干净”</h3>
+          <p>“原本以为神明总攻只是单纯的选路线，结果第一章的一句敷衍回答，第六章被原样翻出来。打第二遍时体验完全不一样。”</p>
+        </article>
+        <article class="card">
+          <span class="tagline">玩家 · 迟山</span>
+          <h3>“高难度真的需要算数值”</h3>
+          <p>“十字裂隙那条线我重开了四次，最后发现卡住的原因是前面契约签多了。照攻略把契约压到三份之后一次就过，成就感很足。”</p>
+        </article>
+        <article class="card">
+          <span class="tagline">动态 · 冬季版本</span>
+          <h3>隐藏路线与结局回放</h3>
+          <p>本次更新加入两条隐藏路线、结局回放面板以及影面裂隙的局部重置功能，让反复尝试的成本明显下降。玩烂你的神明总攻的结局图鉴现在可以按阵营筛选了。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">常见问题</h2>
+        <p class="lead">关于神明总攻机制、路线顺序与结局判定的高频提问。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">新手应该先打哪条路线？<span class="plus">+</span></button>
+          <div class="faq-a">建议从符尘过渡线开始，再打司晨曙光线。前者的选项没有永久反噬，可以安全熟悉名词和界面；后者会稳定解锁议会相关的对话提示，对后续影渊与隐藏路线都有帮助。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么我总在第四章被迫站队？<span class="plus">+</span></button>
+          <div class="faq-a">通常是因为同时存在的契约超过四份，导致每回合信任消耗高于恢复速度，系统会用强制表态来推动流程。减少契约数量、留出一份休眠状态，或者提前用一次回溯重置局部状态，都能缓解这个问题。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">无王冠结局需要满足什么条件？<span class="plus">+</span></button>
+          <div class="faq-a">三项条件同时满足：三方阵营的好感差距不超过设定阈值、不使用议会投票推进主线、至少保留一次回溯记录。走观星织夜线时，任何一段关系拉满都会触发强制站队，务必保持等距。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">隐藏路线解锁后能继承吗？<span class="plus">+</span></button>
+          <div class="faq-a">可以。十字裂隙与无灯归途的解锁状态会在新周目继承。无灯归途还要求前置周目中至少完成过一次无王冠结局，否则即使满足契约条件也不会出现入口。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">结局图鉴最多能走到第几个分支？<span class="plus">+</span></button>
+          <div class="faq-a">共二十七种结局，其中二十种来自六条主线，七种来自两条隐藏路线。结局回放面板支持按阵营与达成顺序两种方式查看，漏掉的结局会在图鉴中以灰态显示条件提示。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="joinTitle">加入玩烂你的神明总攻的探索者计划</h2>
+        <p>每周一封攻略速览，包含新路线提示、结局条件更新与高难度通关记录。也可以把你的路线发现投递给我们，入选后会署名展示在社区动态中。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="openSub">投稿路线发现</button>
+          <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>玩烂你的神明总攻</h3>
+        <p style="font-size:.88rem">一个专注于多线互动剧情与神明总攻玩法梳理的中文站点，内容涵盖世界设定、阵营解析、路线筛选与结局攻略。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#world">世界设定</a></li>
+          <li><a href="#factions">阵营角色</a></li>
+          <li><a href="#routes">路线筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容方向</h3>
+        <ul>
+          <li><a href="#guide">进阶攻略</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">投稿入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li><a href="#join">路线纠错</a></li>
+          <li><a href="#join">内容合作</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 玩烂你的神明总攻 · 专注互动剧情解析</span>
+      <span>本站内容为玩法整理与参考，结局条件以实际版本为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="subModal" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="subClose" aria-label="关闭">✕</button>
+    <h3 id="subTitle">投稿路线发现</h3>
+    <p>把你发现的隐藏对话、结局条件或新打法写在这里，我们会整理后加入攻略页，并注明贡献者昵称。</p>
+    <p style="margin-top:1rem;color:var(--ink-2)">当前投稿通道已开放，建议附上路线名称、章节位置与触发条件三项信息。</p>
+    <button class="btn btn-primary" id="subDone" style="margin-top:.6rem">我知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var sections = ['world','factions','routes','guide','faq','join'];
+  var linkMap = {};
+  navLinks.querySelectorAll('a').forEach(function(a){
+    linkMap[a.getAttribute('href').slice(1)] = a;
+  });
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= y) current = id;
+    });
+    Object.keys(linkMap).forEach(function(k){
+      linkMap[k].setAttribute('aria-current', k === current ? 'true' : 'false');
+    });
+    var topBtn = document.getElementById('toTop');
+    if(window.scrollY > 420) topBtn.classList.add('show');
+    else topBtn.classList.remove('show');
+  }, {passive:true});
+
+  /* 回到顶部 */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 筛选 + 搜索 */
+  var routes = Array.prototype.slice.call(document.querySelectorAll('.route'));
+  var searchBox = document.getElementById('searchBox');
+  var resultHint = document.getElementById('resultHint');
+  var emptyState = document.getElementById('emptyState');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchBox.value.trim().toLowerCase();
+    var count = 0;
+    routes.forEach(function(r){
+      var tags = r.getAttribute('data-tags') || '';
+      var name = (r.getAttribute('data-name') || '') + r.textContent;
+      var tagOk = (activeTag === '全部') || tags.indexOf(activeTag) > -1;
+      var kwOk = kw === '' || name.toLowerCase().indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      r.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    resultHint.textContent = '共 ' + count + ' 条路线';
+    emptyState.classList.toggle('show', count === 0);
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      activeTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchBox.addEventListener('input', applyFilter);
+
+  /* 点赞 + 收藏 */
+  routes.forEach(function(r){
+    var likeBtn = r.querySelector('.like');
+    var favBtn = r.querySelector('.fav');
+    var countSpan = likeBtn.querySelector('span');
+    var liked = false;
+    likeBtn.addEventListener('click', function(){
+      liked = !liked;
+      var v = parseInt(countSpan.textContent,10);
+      countSpan.textContent = liked ? v + 1 : v - 1;
+      likeBtn.classList.toggle('active', liked);
+      likeBtn.firstChild.nodeValue = liked ? '♥ 已赞 ' : '♡ 点赞 ';
+      showToast(liked ? '已点赞这条路线' : '已取消点赞');
+    });
+    var faved = false;
+    favBtn.addEventListener('click', function(){
+      faved = !faved;
+      favBtn.classList.toggle('active', faved);
+      favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      showToast(faved ? '已收藏，稍后在我的路线中查看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('subModal');
+  function openModal(){ modal.classList.add('show'); }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('openSub').addEventListener('click', openModal);
+  document.getElementById('subClose').addEventListener('click', closeModal);
+  document.getElementById('subDone').addEventListener('click', function(){
+    closeModal();
+    showToast('感谢投稿，我们会尽快整理');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+})();
+</script>
+</body>
+</html>
